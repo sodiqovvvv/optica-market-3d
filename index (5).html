@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPTIVISION — оптика с виртуальной примеркой</title>
+<style>
+:root{--bg:#fff;--g1:#f4f4f2;--g2:#e6e6e3;--tx:#111;--mu:#6b6b68;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--tx);background:var(--bg)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--g2);display:flex;align-items:center;gap:28px;padding:16px 5vw}
+.logo{font-weight:700;letter-spacing:.22em;font-size:17px}
+nav{display:flex;gap:22px;flex:1;flex-wrap:wrap}nav a{color:var(--mu);transition:.2s}nav a:hover,nav a.on{color:var(--tx)}
+.ic{position:relative;padding:6px 10px;border:1px solid var(--g2);border-radius:99px;font-size:13px}
+.ic b{background:var(--tx);color:#fff;border-radius:99px;padding:1px 7px;margin-left:4px;font-size:11px}
+main{min-height:80vh;animation:in .45s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.wrap{padding:48px 5vw;max-width:1280px;margin:auto}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;background:var(--tx);color:#fff;transition:.25s;border:1px solid var(--tx)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.btn.o{background:#fff;color:var(--tx)}.btn.s{padding:9px 16px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:78vh}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.02;font-weight:600;letter-spacing:-.03em;margin-bottom:20px}
+.hero p{color:var(--mu);max-width:460px;margin-bottom:28px;font-size:17px}
+.hero .pan{background:var(--g1);border-radius:28px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.hero .pan img{width:92%;transition:transform .8s}.hero .pan:hover img{transform:scale(1.06) rotate(-3deg)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.feat div{border-top:1px solid var(--tx);padding-top:16px}.feat h3{margin-bottom:6px}.feat p{color:var(--mu)}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.v{opacity:1;transform:none}
+h2{font-size:32px;letter-spacing:-.02em;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{border:1px solid var(--g2);border-radius:var(--r);overflow:hidden;transition:.3s;background:#fff}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.card .im{background:var(--g1);aspect-ratio:1.25;display:grid;place-items:center;position:relative}
+.card .im img{width:84%;transition:.4s}.card:hover .im img{transform:scale(1.07)}
+.heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#fff;font-size:16px}
+.card .bd{padding:16px}.card .pr{font-weight:600}.card .ds{color:var(--mu);font-size:13px;margin:4px 0 10px;min-height:38px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid #bbb;display:inline-block;cursor:pointer}.dot.on{outline:2px solid var(--tx);outline-offset:2px}
+.cat{display:grid;grid-template-columns:240px 1fr;gap:32px}
+.flt{display:flex;flex-direction:column;gap:18px;position:sticky;top:80px;align-self:start}
+.flt label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);display:block;margin-bottom:6px}
+select,input[type=range]{width:100%;padding:9px;border:1px solid var(--g2);border-radius:10px;background:#fff;font:inherit}
+.prod{display:grid;grid-template-columns:1.1fr 1fr;gap:48px}
+.big{background:var(--g1);border-radius:24px;aspect-ratio:1.2;display:grid;place-items:center}.big img{width:86%}
+.th{display:flex;gap:10px;margin-top:12px}.th img{width:84px;background:var(--g1);border-radius:10px;padding:6px;cursor:pointer;border:1px solid transparent}.th img.on{border-color:var(--tx)}
+.tr{display:grid;grid-template-columns:1fr 280px;gap:24px}
+.cam{position:relative;background:#111;border-radius:20px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;color:#ddd;text-align:center}
+.cam canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto}
+.li{display:flex;align-items:center;gap:10px;border:1px solid var(--g2);border-radius:12px;padding:6px 10px;cursor:pointer;background:#fff;text-align:left}
+.li.on{border-color:var(--tx);background:var(--g1)}.li img{width:70px}
+.ci{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;border-bottom:1px solid var(--g2);padding:16px 0}
+.ci img{width:110px;background:var(--g1);border-radius:10px;padding:6px}
+.q{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--g2);border-radius:99px;padding:2px 6px}.q button{width:26px;height:26px}
+footer{border-top:1px solid var(--g2);padding:28px 5vw;color:var(--mu);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--tx);color:#fff;padding:11px 20px;border-radius:99px;transition:.3s;z-index:50}#toast.s{transform:translateX(-50%)}
+@media(max-width:860px){.hero,.prod,.tr,.cat{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.flt{position:static}header{gap:12px}.ci{grid-template-columns:80px 1fr}}
+</style></head><body>
+<header><a href="#home" class="logo">OPTIVISION</a>
+<nav><a href="#home" data-r="home">Главная</a><a href="#catalog" data-r="catalog">Каталог</a><a href="#tryon" data-r="tryon">Примерка</a></nav>
+<a class="ic" href="#fav">♡ Избранное<b id="nf">0</b></a><a class="ic" href="#cart">Корзина<b id="nc">0</b></a></header>
+<main id="app"></main>
+<footer><span>© OPTIVISION. Оптика нового поколения.</span><span>Примерка работает прямо в браузере — видео не покидает ваше устройство.</span></footer>
+<div id="toast"></div>
+<script>
+const COL={black:['Чёрный','#161616'],gold:['Золото','#b08d57'],silver:['Серебро','#9a9fa5'],havana:['Гавана','#7a4a2b'],clear:['Прозрачный','#c9d2d9'],blue:['Синий','#27407a']};
+const CAT={m:'Мужские',w:'Женские',u:'Унисекс',sun:'Солнцезащитные',rx:'Для зрения',sp:'Спортивные'};
+const SH={round:'Круглые',square:'Квадратные',aviator:'Авиаторы',oval:'Овальные'};
+const TY={full:'Полная оправа',half:'Полуободковая',rimless:'Безободковая'};
+const P=[
+[1,'Aviator Classic',['m','sun','u'],129,'aviator','full',['gold','black','silver'],'Лёгкая металлическая оправа и градиентные линзы с UV400.'],
+[2,'Round Scholar',['u','rx'],99,'round','full',['black','gold','havana'],'Тонкая круглая оправа для ежедневной носки.'],
+[3,'Milano Square',['m','rx'],119,'square','full',['black','havana','blue'],'Ацетатная оправа с чёткой геометрией.'],
+[4,'Luna Oval',['w','rx'],109,'oval','full',['havana','clear','gold'],'Мягкий овал, подходит под острые черты лица.'],
+[5,'Riviera',['w','sun'],139,'oval','full',['black','havana','gold'],'Крупные солнцезащитные линзы, защита UV400.'],
+[6,'Atlas Sport',['sp','m','sun'],149,'square','half',['black','blue'],'Полуободковая спортивная модель, не скользит при беге.'],
+[7,'Nordic Light',['u','rx'],159,'round','rimless',['silver','gold'],'Безободковые очки весом 8 граммов.'],
+[8,'Capri Aviator',['w','sun'],135,'aviator','full',['gold','silver','black'],'Женская версия авиаторов с тонкими дужками.'],
+[9,'Urban Frame',['m','u','rx'],89,'square','full',['black','clear','blue'],'Базовая модель на каждый день по доступной цене.'],
+[10,'Velo Pro',['sp','u'],169,'oval','half',['black','silver'],'Лёгкая оправа для велосипеда и бега.'],
+[11,'Heritage',['m','rx'],125,'round','full',['havana','black'],'Классика в стиле 50-х из ацетата.'],
+[12,'Soleil',['w','u','sun'],115,'round','full',['havana','gold','black'],'Круглые солнцезащитные очки с мягкой тонировкой.']
+].map(a=>({id:a[0],n:a[1],cats:a[2],p:a[3],sh:a[4],ty:a[5],cols:a[6],d:a[7]}));
+// Glasses artwork: transparent SVG, used in catalog AND as try-on overlay
+const lens={round:'<circle cx="50" cy="40" r="30"',square:'<rect x="20" y="14" width="60" height="52" rx="12"',oval:'<ellipse cx="50" cy="40" rx="31" ry="24"',aviator:'<path d="M17 20Q50 11 83 20Q88 60 52 67Q18 62 17 20Z"'};
+const mix=(h,t,a)=>{const n=parseInt(h.slice(1),16);return 'rgb('+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+((t?255:0)-v)*a)).join(',')+')'};
+const svgURL=(p,col)=>{const c=COL[col][1],sun=p.cats.includes('sun'),metal=col=='gold'||col=='silver',half=p.ty=='half',rl=p.ty=='rimless',
+sw=rl?1.3:metal?3.2:7,hi=mix(c,1,.6),lo=mix(c,0,.5),S=lens[p.sh],sh=a=>S+' '+a+'/>';
+const fg=metal?`<stop offset="0" stop-color="${hi}"/><stop offset=".4" stop-color="${c}"/><stop offset=".6" stop-color="${lo}"/><stop offset="1" stop-color="${hi}"/>`:`<stop offset="0" stop-color="${mix(c,1,.28)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c,0,.55)}"/>`;
+const lf=sun?'<stop offset="0" stop-color="#0d0d0d" stop-opacity=".86"/><stop offset="1" stop-color="#4a423b" stop-opacity=".5"/>':'<stop offset="0" stop-color="#bcd6ea" stop-opacity=".24"/><stop offset="1" stop-color="#e3eef5" stop-opacity=".07"/>';
+const fr=rl?sh('fill="none" stroke="rgba(120,120,120,.75)" stroke-width="1.2"'):half?`<g clip-path="url(#ht)">${sh(`fill="none" stroke="url(#fg)" stroke-width="${sw}"`)}</g>`+sh(`fill="none" stroke="${lo}" stroke-width="1.3"`):sh(`fill="none" stroke="url(#fg)" stroke-width="${sw}" stroke-linejoin="round"`)+(metal?'':sh('fill="none" stroke="url(#hl)" stroke-width="1.3"'));
+const side=`${sh('fill="url(#lf)"')}<g clip-path="url(#cl)"><path d="M14 72L46 4L57 4L25 72Z" fill="#fff" opacity="${sun?.2:.3}"/><path d="M62 72L79 18L83 18L66 72Z" fill="#fff" opacity=".13"/><path d="M20 66Q50 74 80 62" stroke="#fff" stroke-width="2" fill="none" opacity=".1"/></g>${fr}`;
+const pad=metal||rl?'<ellipse cx="86" cy="52" rx="1.8" ry="3.6" transform="rotate(-18 86 52)" fill="rgba(255,255,255,.4)" stroke="'+c+'" stroke-width=".6"/><ellipse cx="114" cy="52" rx="1.8" ry="3.6" transform="rotate(18 114 52)" fill="rgba(255,255,255,.4)" stroke="'+c+'" stroke-width=".6"/>':'';
+const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">${fg}</linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1">${lf}</linearGradient><clipPath id="cl">${sh('')}</clipPath><clipPath id="ht"><rect width="200" height="37"/></clipPath><filter id="sd" x="-5%" y="-10%" width="110%" height="135%"><feDropShadow dx="0" dy="1.8" stdDeviation="1.3" flood-color="#000" flood-opacity=".3"/></filter></defs><g filter="url(#sd)"><path d="M20 33L1 30M180 33L199 30" stroke="${lo}" stroke-width="${Math.max(sw*.8,1.6)}" stroke-linecap="round"/><g>${side}</g><g transform="translate(200 0) scale(-1 1)">${side}</g><path d="M80 33Q100 22 120 33" fill="none" stroke="${rl?'rgba(120,120,120,.75)':'url(#fg)'}" stroke-width="${rl?1.3:metal?2.6:5.5}" stroke-linecap="round"/>${pad}</g></svg>`;
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)};
+// ↑ If you have real product photos, put them into PHOTO: {productId:{color:'url'}} — they are used on cards & product pages.
+const PHOTO={};
+const pic=(p,c)=>(PHOTO[p.id]&&PHOTO[p.id][c])||svgURL(p,c);
+const $=s=>document.querySelector(s),ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=ld('ov_cart',[]),fav=ld('ov_fav',[]),F={cat:'',sh:'',col:'',ty:'',max:200},sel={};
+const money=n=>'$'+n.toFixed(0),toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),1700)};
+const pc=id=>sel[id]||P.find(x=>x.id==id).cols[0];
+function badges(){$('#nc').textContent=cart.reduce((a,b)=>a+b.q,0);$('#nf').textContent=fav.length;sv('ov_cart',cart);sv('ov_fav',fav)}
+function add(id,col){col=col||pc(id);const i=cart.find(x=>x.id==id&&x.c==col);i?i.q++:cart.push({id:+id,c:col,q:1});badges();toast('Добавлено в корзину')}
+function tf(id){fav=fav.includes(id)?fav.filter(x=>x!=id):[...fav,id];badges();toast(fav.includes(id)?'Добавлено в избранное':'Убрано из избранного');route(true)}
+function setCol(id,c){sel[id]=c;route(true)}
+function card(p){const c=pc(p.id);return `<div class="card rv"><div class="im"><a href="#product/${p.id}"><img src="${pic(p,c)}" alt="${p.n}"></a><button class="heart" onclick="tf(${p.id})">${fav.includes(p.id)?'♥':'♡'}</button></div><div class="bd"><div class="row" style="justify-content:space-between"><a href="#product/${p.id}"><b>${p.n}</b></a><span class="pr">${money(p.p)}</span></div><div class="ds">${p.d}</div><div class="row" style="margin-bottom:12px">${p.cols.map(k=>`<span class="dot ${k==c?'on':''}" title="${COL[k][0]}" style="background:${COL[k][1]}" onclick="setCol(${p.id},'${k}')"></span>`).join('')}</div><div class="row"><a class="btn s o" href="#tryon/${p.id}/${c}">Примерить</a><button class="btn s" onclick="add(${p.id})">В корзину</button></div></div></div>`}
+// ---------- pages
+const V={
+home(){const p=P[0];return `<div class="wrap"><section class="hero"><div><h1>Увидьте очки на своём лице.</h1><p>Выбирайте оправу и примеряйте её через камеру в реальном времени. Распознавание лица работает прямо в браузере.</p><div class="row"><a class="btn" href="#tryon">Примерить очки</a><a class="btn o" href="#catalog">Перейти в каталог</a></div></div><div class="pan"><img src="${svgURL(p,'gold')}" alt=""></div></section>
+<div class="feat"><div class="rv"><h3>Живая примерка</h3><p>Очки следуют за поворотом и наклоном головы.</p></div><div class="rv"><h3>${P.length} моделей</h3><p>Мужские, женские, солнцезащитные, для зрения и спорта.</p></div><div class="rv"><h3>Приватность</h3><p>Видео обрабатывается на вашем устройстве.</p></div></div></div>
+<div class="wrap"><h2 class="rv">Популярное</h2><div class="grid">${P.slice(0,4).map(card).join('')}</div></div>`},
+catalog(){const L=P.filter(p=>(!F.cat||p.cats.includes(F.cat))&&(!F.sh||p.sh==F.sh)&&(!F.ty||p.ty==F.ty)&&(!F.col||p.cols.includes(F.col))&&p.p<=F.max);
+const o=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}" ${v==k?'selected':''}>${t}</option>`).join('');
+return `<div class="wrap"><h2>Каталог</h2><div class="cat"><div class="flt">
+<div><label>Категория</label><select onchange="F.cat=this.value;route(true)"><option value="">Все</option>${o(CAT,F.cat)}</select></div>
+<div><label>Форма</label><select onchange="F.sh=this.value;route(true)"><option value="">Любая</option>${o(SH,F.sh)}</select></div>
+<div><label>Цвет</label><select onchange="F.col=this.value;route(true)"><option value="">Любой</option>${o(Object.fromEntries(Object.entries(COL).map(([k,v])=>[k,v[0]])),F.col)}</select></div>
+<div><label>Тип оправы</label><select onchange="F.ty=this.value;route(true)"><option value="">Любой</option>${o(TY,F.ty)}</select></div>
+<div><label>Цена до ${money(F.max)}</label><input type="range" min="80" max="200" step="5" value="${F.max}" onchange="F.max=+this.value;route(true)"></div>
+<button class="btn o s" onclick="F={cat:'',sh:'',col:'',ty:'',max:200};route(true)">Сбросить</button></div>
+<div class="grid">${L.map(card).join('')||'<p style="color:var(--mu)">Ничего не найдено — измените фильтры.</p>'}</div></div></div>`},
+product(id){const p=P.find(x=>x.id==id);if(!p)return V.catalog();const c=pc(id);
+return `<div class="wrap"><div class="prod"><div><div class="big"><img src="${pic(p,c)}"></div><div class="th">${p.cols.map(k=>`<img class="${k==c?'on':''}" src="${pic(p,k)}" onclick="setCol(${id},'${k}')">`).join('')}</div></div>
+<div><p style="color:var(--mu)">${p.cats.map(k=>CAT[k]).join(' · ')}</p><h2 style="margin:6px 0">${p.n}</h2><div style="font-size:26px;font-weight:600;margin-bottom:14px">${money(p.p)}</div><p style="margin-bottom:14px">${p.d}</p>
+<p style="color:var(--mu);margin-bottom:18px">Форма: ${SH[p.sh]} · ${TY[p.ty]}</p><div class="row" style="margin-bottom:22px"><span style="color:var(--mu)">Цвет: ${COL[c][0]}</span>${p.cols.map(k=>`<span class="dot ${k==c?'on':''}" style="background:${COL[k][1]}" onclick="setCol(${id},'${k}')"></span>`).join('')}</div>
+<div class="row"><a class="btn o" href="#tryon/${id}/${c}">Примерить на себе</a><button class="btn" onclick="add(${id});location.hash='cart'">Купить</button><button class="btn o" onclick="add(${id})">В корзину</button><button class="btn o" onclick="tf(${id})">${fav.includes(id)?'♥':'♡'}</button></div></div></div></div>`},
+cart(){const t=cart.reduce((a,i)=>a+P.find(x=>x.id==i.id).p*i.q,0);
+return `<div class="wrap"><h2>Корзина</h2>${cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);return `<div class="ci"><img src="${pic(p,i.c)}"><div><b>${p.n}</b><div style="color:var(--mu)">${COL[i.c][0]} · ${money(p.p)}</div><span class="q"><button onclick="qty(${k},-1)">−</button>${i.q}<button onclick="qty(${k},1)">+</button></span></div><div><b>${money(p.p*i.q)}</b><br><button style="color:var(--mu)" onclick="qty(${k},-99)">Удалить</button></div></div>`}).join('')+`<div style="text-align:right;padding-top:24px"><div style="font-size:24px;margin-bottom:14px">Итого: <b>${money(t)}</b></div><button class="btn" onclick="cart=[];badges();toast('Заказ оформлен (демо)');route(true)">Оформить заказ</button></div>`:'<p style="color:var(--mu)">Корзина пуста. <a href="#catalog" style="text-decoration:underline">В каталог</a></p>'}</div>`},
+fav(){return `<div class="wrap"><h2>Избранное</h2>${fav.length?`<div class="grid">${P.filter(p=>fav.includes(p.id)).map(card).join('')}</div>`:'<p style="color:var(--mu)">Пока пусто. <a href="#catalog" style="text-decoration:underline">В каталог</a></p>'}</div>`},
+tryon(id,col){const p=P.find(x=>x.id==id)||P[0];T.p=p.id;T.c=col&&COL[col]&&p.cols.includes(col)?col:p.cols[0];
+return `<div class="wrap"><h2>Виртуальная примерка</h2><div class="tr"><div><div class="cam"><div id="ov"><p style="margin-bottom:14px">Нажмите кнопку и разрешите доступ к камере.<br><span style="color:#999;font-size:13px">Нужен HTTPS или localhost, а также интернет для загрузки модели лица.</span></p><button class="btn" onclick="startCam()">Включить камеру</button></div><canvas id="cv"></canvas></div>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="snap()">Сделать фото</button><button class="btn o" onclick="stopCam()">Выключить камеру</button><span id="st" style="color:var(--mu)"></span></div><div class="row" id="tc" style="margin-top:14px"></div></div>
+<div class="list" id="tl"></div></div></div>`}};
+function tUI(){const p=P.find(x=>x.id==T.p);$('#tc').innerHTML=p.cols.map(k=>`<span class="dot ${k==T.c?'on':''}" style="background:${COL[k][1]}" title="${COL[k][0]}" onclick="T.c='${k}';tUI()"></span>`).join('');
+$('#tl').innerHTML=P.map(q=>`<button class="li ${q.id==T.p?'on':''}" onclick="T.p=${q.id};T.c=P.find(x=>x.id==${q.id}).cols[0];tUI()"><img src="${svgURL(q,q.cols[0])}"><span><b>${q.n}</b><br><small style="color:var(--mu)">${money(q.p)}</small></span></button>`).join('')}
+// ---------- Virtual try-on (MediaPipe Face Landmarker, real tracking)
+const T={lm:null,stream:null,p:1,c:'gold',img:{},s:null};
+const timg=()=>{const p=P.find(x=>x.id==T.p),k=p.id+T.c;if(!T.img[k]){const i=new Image();i.src=svgURL(p,T.c);T.img[k]=i}return T.img[k]};
+const st=t=>{const e=$('#st');if(e)e.textContent=t};
+async function loadLM(){let err;for(const M of['https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14','https://unpkg.com/@mediapipe/tasks-vision@0.10.14']){try{const m=await import(M+'/vision_bundle.mjs');const fs=await m.FilesetResolver.forVisionTasks(M+'/wasm');
+const o=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:1});
+try{T.lm=await m.FaceLandmarker.createFromOptions(fs,o('GPU'))}catch(e){T.lm=await m.FaceLandmarker.createFromOptions(fs,o('CPU'))}return}catch(e){err=e}}throw{name:'ModelError',message:err&&err.message}}
+async function startCam(){const ov=$('#ov');try{st('Запрос доступа к камере…');
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'Insecure'};
+T.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+const v=T.v=document.createElement('video');v.playsInline=true;v.muted=true;v.srcObject=T.stream;await v.play();ov.style.display='none';T.s=null;lastT=-1;loop();
+if(!T.lm){st('Камера работает. Загружаю модель распознавания лица…');await loadLM()}st('Ищу лицо…')}
+catch(e){stopCam();const m={NotAllowedError:'доступ к камере запрещён. Нажмите на значок замка рядом с адресом сайта и разрешите камеру, затем обновите страницу.',NotFoundError:'камера не найдена.',NotReadableError:'камера занята другим приложением (Zoom, Telegram и т.д.). Закройте его и попробуйте снова.',Insecure:'браузер не даёт доступ к камере на этой странице. Откройте сайт по https:// или через Chrome/Edge.',ModelError:'не удалось загрузить модель распознавания лица. Проверьте интернет, отключите блокировщики или VPN и повторите.'};
+ov.querySelector('p').innerHTML='Ошибка: '+(m[e.name]||('неизвестная проблема ('+(e.name||'')+' '+(e.message||'')+')'))}}
+function stopCam(){cancelAnimationFrame(T.raf);T.stream&&T.stream.getTracks().forEach(t=>t.stop());T.stream=null;const o=$('#ov');if(o)o.style.display='block';const c=$('#cv');c&&c.getContext('2d').clearRect(0,0,c.width,c.height);st('')}
+let lastT=-1;
+function loop(){const cv=$('#cv'),v=T.v;if(!cv||!T.stream)return;T.raf=requestAnimationFrame(loop);if(v.readyState<2)return;
+const W=cv.width=v.videoWidth,H=cv.height=v.videoHeight,x=cv.getContext('2d');x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(v,0,0,W,H);x.restore();if(!T.lm)return;
+const now=performance.now();if(now<=lastT)return;lastT=now;const r=T.lm.detectForVideo(v,now),L=r.faceLandmarks&&r.faceLandmarks[0];
+if(!L){st('Лицо не найдено — посмотрите в камеру');return}st('');
+const pt=i=>({x:(1-L[i].x)*W,y:L[i].y*H}),a=pt(468),b=pt(473),n=pt(1),e1=pt(234),e2=pt(454);
+const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,d=Math.hypot(b.x-a.x,b.y-a.y),rot=Math.atan2(b.y-a.y,b.x-a.x);
+const fw=Math.hypot(e2.x-e1.x,e2.y-e1.y),yaw=((n.x-(e1.x+e2.x)/2)/fw)||0; // ≈ поворот головы влево/вправо
+const g={x:cx+yaw*d*.35,y:cy+d*.04,w:d*2.15,r:rot,sx:Math.max(.55,1-Math.abs(yaw)*1.6)};
+const s=T.s=T.s?Object.fromEntries(Object.keys(g).map(k=>[k,T.s[k]+(g[k]-T.s[k])*.55])):g; // сглаживание
+const im=timg();if(!im.complete)return;x.save();x.translate(s.x,s.y);x.rotate(s.r);x.scale(s.sx,1);x.drawImage(im,-s.w/2,-s.w*.2,s.w,s.w*.4);x.restore()}
+function snap(){const c=$('#cv');if(!T.stream||!c.width)return toast('Сначала включите камеру');c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='optivision-tryon.png';a.click();toast('Фото сохранено')},'image/png')}
+// ---------- router
+function qty(k,d){cart[k].q+=d;if(cart[k].q<1)cart.splice(k,1);badges();route(true)}
+function route(keep){if(!keep&&T.stream)stopCam();const h=location.hash.slice(1)||'home',[r,...a]=h.split('/'),app=$('#app');
+document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.r==r));
+const y=scrollY;app.innerHTML=(V[r]||V.home)(...a);if(r=='tryon'){tUI();T.stream&&($('#ov').style.display='none')}
+if(!keep)scrollTo(0,0);else scrollTo(0,y);
+if(keep)app.style.animation='none';else{app.style.animation='none';app.offsetHeight;app.style.animation=''}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});app.querySelectorAll('.rv').forEach(e=>io.observe(e))}
+addEventListener('hashchange',()=>route());badges();route();
+</script></body></html>
